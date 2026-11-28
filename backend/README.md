@@ -1,17 +1,32 @@
-# Backend API
+# Backend demo API
 
-Minimal Node.js HTTP API for the pitch prototype. No third-party packages are required (Node.js 18+).
-
-## Run
+Node.js 18+ demo API. Run with:
 
 ```bash
 npm start
 ```
 
-## Routes
+Default URL: `http://localhost:4000`.
 
-- `GET /api/health` — service health.
-- `GET /api/retailers` — example supported-retailer list.
-- `GET /api/accounts` — fictional sample accounts.
+## Endpoints
 
-All endpoints are demo-only. There is no authentication, persistence, retailer API access or live balance retrieval. Do not deploy this API with real customer data. Before production, add authentication, authorisation, validation, rate limiting, audit logs, secure secret management, database encryption, consent management and a restrictive CORS allowlist.
+- `GET /api/health`
+- `GET /api/retailers`
+- `GET|POST /api/accounts`
+- `PATCH|DELETE /api/accounts/:id`
+- `GET|POST /api/loyalty`
+- `PATCH|DELETE /api/loyalty/:id`
+- `GET|POST /api/reminders`
+- `PATCH|DELETE /api/reminders/:id`
+
+JSON request bodies are validated for required fields and non-negative amounts. CORS defaults to `http://localhost:3000`; set `CORS_ORIGIN` to the exact trusted origin when running a local frontend server. Set `PORT` to change the listening port.
+
+## Critical limitations
+
+This API is a demonstration only:
+- Records are in memory and reset when the process restarts.
+- There is no authentication or per-customer authorisation.
+- There is no database, row-level security, durable audit log or production rate limiting.
+- It does not connect to retailers and contains fictional seed data.
+
+Do not use it with real customer information or deploy it as a production API. Follow the production requirements in `../PRODUCTION_BUILD_SPEC.md`.
